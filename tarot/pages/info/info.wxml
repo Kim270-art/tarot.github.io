@@ -1,0 +1,53 @@
+<view class="container">
+  <view class="card">
+    <view class="crystal-ball"></view>
+    <view class="card-title">塔罗占卜</view>
+    <view class="astrological-signs">
+      <view class="sign">✦</view>
+      <view class="sign">☽</view>
+      <view class="sign">★</view>
+      <view class="sign">⚸</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="form-group">
+      <text class="label">生日</text>
+      <picker mode="date" value="{{birthday}}" bindchange="onBirthdayChange">
+        <view class="picker {{birthday ? '' : 'placeholder'}}">
+          {{birthday || '请选择您的生日'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="form-group">
+      <text class="label">性别</text>
+      <radio-group bindchange="onGenderChange">
+        <label class="radio-label">
+          <radio value="male" checked="{{gender === 'male'}}" /> 男
+        </label>
+        <label class="radio-label">
+          <radio value="female" checked="{{gender === 'female'}}" /> 女
+        </label>
+      </radio-group>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="form-group">
+      <text class="label">出生城市</text>
+      <input class="input" type="text" value="{{city}}" placeholder="请输入您的出生城市" bindinput="onCityInput" />
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="form-group">
+      <text class="label">占卜问题</text>
+      <textarea class="textarea" value="{{question}}" placeholder="请输入您想要占卜的问题..." bindinput="onQuestionInput" />
+    </view>
+  </view>
+
+  <button class="submit-btn" type="primary" bindtap="onSubmit">开始占卜</button>
+</view>

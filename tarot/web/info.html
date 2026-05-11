@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>塔罗占卜 - 输入信息</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="stars"></div>
+    <div class="moon"></div>
+    
+    <div class="content">
+      <div class="logo">
+        <div class="tarot-icon">🔮</div>
+        <h1>准备占卜</h1>
+        <p>请输入你的信息</p>
+      </div>
+      
+      <div class="form-container">
+        <h2 class="form-title">占卜信息</h2>
+        
+        <div class="form-group">
+          <label class="form-label">性别</label>
+          <div class="gender-options">
+            <div class="gender-option" onclick="selectGender('male')" id="male-option">
+              👨 男
+            </div>
+            <div class="gender-option" onclick="selectGender('female')" id="female-option">
+              👩 女
+            </div>
+          </div>
+          <div class="error-message" id="gender-error">请选择性别</div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">生日</label>
+          <input type="date" class="form-input" id="birthday" placeholder="选择生日">
+          <div class="error-message" id="birthday-error">请选择生日</div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">出生城市</label>
+          <input type="text" class="form-input" id="city" placeholder="请输入出生城市">
+          <div class="error-message" id="city-error">请输入出生城市</div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">占卜问题</label>
+          <textarea class="form-input" id="question" placeholder="请输入你想占卜的问题..."></textarea>
+          <div class="error-message" id="question-error">请输入占卜问题</div>
+        </div>
+        
+        <button class="start-btn" onclick="submitForm()">
+          <span>开始占卜</span>
+          <div class="btn-glow"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    let selectedGender = '';
+    
+    function selectGender(gender) {
+      selectedGender = gender;
+      document.querySelectorAll('.gender-option').forEach(el => el.classList.remove('selected'));
+      document.getElementById(gender + '-option').classList.add('selected');
+    }
+    
+    function submitForm() {
+      const birthday = document.getElementById('birthday').value;
+      const city = document.getElementById('city').value;
+      const question = document.getElementById('question').value;
+      
+      let isValid = true;
+      
+      document.querySelectorAll('.error-message').forEach(el => el.classList.remove('show'));
+      
+      if (!selectedGender) {
+        document.getElementById('gender-error').classList.add('show');
+        isValid = false;
+      }
+      
+      if (!birthday) {
+        document.getElementById('birthday-error').classList.add('show');
+        isValid = false;
+      }
+      
+      if (!city.trim()) {
+        document.getElementById('city-error').classList.add('show');
+        isValid = false;
+      }
+      
+      if (!question.trim()) {
+        document.getElementById('question-error').classList.add('show');
+        isValid = false;
+      }
+      
+      if (isValid) {
+        const data = {
+          gender: selectedGender,
+          birthday: birthday,
+          city: city,
+          question: question
+        };
+        localStorage.setItem('tarotData', JSON.stringify(data));
+        window.location.href = 'result.html';
+      }
+    }
+  </script>
+</body>
+</html>

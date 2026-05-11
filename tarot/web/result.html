@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>塔罗占卜 - 占卜结果</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="stars"></div>
+    <div class="moon"></div>
+    
+    <div class="content result-container">
+      <h1 class="result-title">🔮 塔罗占卜结果</h1>
+      
+      <div class="cards-container" id="cardsContainer">
+        <div class="tarot-card">
+          <div class="card-inner" id="card1">
+            <div class="card-front">
+              <div class="card-pattern"></div>
+            </div>
+            <div class="card-back">
+              <img class="card-image" id="card1-image" src="" alt="">
+              <div class="card-name" id="card1-name"></div>
+              <div class="card-position">过去</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="tarot-card">
+          <div class="card-inner" id="card2">
+            <div class="card-front">
+              <div class="card-pattern"></div>
+            </div>
+            <div class="card-back">
+              <img class="card-image" id="card2-image" src="" alt="">
+              <div class="card-name" id="card2-name"></div>
+              <div class="card-position">现在</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="tarot-card">
+          <div class="card-inner" id="card3">
+            <div class="card-front">
+              <div class="card-pattern"></div>
+            </div>
+            <div class="card-back">
+              <img class="card-image" id="card3-image" src="" alt="">
+              <div class="card-name" id="card3-name"></div>
+              <div class="card-position">未来</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="analysis-section">
+        <div class="analysis-title">📖 卡牌解读</div>
+        <div class="analysis-content" id="cardAnalysis"></div>
+      </div>
+      
+      <div class="analysis-section">
+        <div class="analysis-title">✨ 占卜结果</div>
+        <div class="analysis-content" id="divinationResult"></div>
+      </div>
+      
+      <div class="action-buttons">
+        <button class="action-btn primary" onclick="restartDivination()">重新占卜</button>
+        <button class="action-btn secondary" onclick="goBack()">返回首页</button>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    const tarotCards = [
+      { name: '愚者', meaning: '新的开始、纯真、冒险', image: 'https://www.trustedtarot.com/img/cards/fool.jpg' },
+      { name: '魔术师', meaning: '创造力、技能、意志力', image: 'https://www.trustedtarot.com/img/cards/magician.jpg' },
+      { name: '女祭司', meaning: '直觉、神秘、内在智慧', image: 'https://www.trustedtarot.com/img/cards/high-priestess.jpg' },
+      { name: '皇后', meaning: '丰饶、母性、美丽', image: 'https://www.trustedtarot.com/img/cards/empress.jpg' },
+      { name: '皇帝', meaning: '权威、结构、父性', image: 'https://www.trustedtarot.com/img/cards/emperor.jpg' },
+      { name: '教皇', meaning: '传统、信仰、教导', image: 'https://www.trustedtarot.com/img/cards/hierophant.jpg' },
+      { name: '恋人', meaning: '爱情、和谐、选择', image: 'https://www.trustedtarot.com/img/cards/lovers.jpg' },
+      { name: '战车', meaning: '意志、胜利、勇气', image: 'https://www.trustedtarot.com/img/cards/chariot.jpg' },
+      { name: '力量', meaning: '内在力量、勇气、耐心', image: 'https://www.trustedtarot.com/img/cards/strength.jpg' },
+      { name: '隐士', meaning: '内省、孤独、智慧', image: 'https://www.trustedtarot.com/img/cards/hermit.jpg' },
+      { name: '命运之轮', meaning: '命运、转变、机遇', image: 'https://www.trustedtarot.com/img/cards/wheel-of-fortune.jpg' },
+      { name: '正义', meaning: '公正、真理、因果', image: 'https://www.trustedtarot.com/img/cards/justice.jpg' },
+      { name: '倒吊人', meaning: '牺牲、等待、新视角', image: 'https://www.trustedtarot.com/img/cards/hanged-man.jpg' },
+      { name: '死神', meaning: '结束、转变、重生', image: 'https://www.trustedtarot.com/img/cards/death.jpg' },
+      { name: '节制', meaning: '平衡、耐心、调和', image: 'https://www.trustedtarot.com/img/cards/temperance.jpg' },
+      { name: '恶魔', meaning: '诱惑、束缚、阴影', image: 'https://www.trustedtarot.com/img/cards/devil.jpg' },
+      { name: '塔', meaning: '突变、觉醒、崩塌', image: 'https://www.trustedtarot.com/img/cards/tower.jpg' },
+      { name: '星星', meaning: '希望、灵感、宁静', image: 'https://www.trustedtarot.com/img/cards/star.jpg' },
+      { name: '月亮', meaning: '幻觉、直觉、潜意识', image: 'https://www.trustedtarot.com/img/cards/moon.jpg' },
+      { name: '太阳', meaning: '喜悦、成功、活力', image: 'https://www.trustedtarot.com/img/cards/sun.jpg' },
+      { name: '审判', meaning: '重生、觉醒、召唤', image: 'https://www.trustedtarot.com/img/cards/judgement.jpg' },
+      { name: '世界', meaning: '完成、整合、成就', image: 'https://www.trustedtarot.com/img/cards/world.jpg' }
+    ];
+    
+    const cardDeepMeanings = {
+      '愚者': '象征新起点与无畏冒险。代表你过去敢于尝试，带着纯真信念出发，这段经历赋予你宝贵的勇气。',
+      '魔术师': '象征创造力与意志力。代表你具备实现愿望的能力，资源与技能都已就绪，只需相信自己。',
+      '女祭司': '象征直觉与内在智慧。代表你内心深处藏有答案，需要静心倾听直觉，相信内在的指引。',
+      '皇后': '象征丰饶与母性力量。代表你拥有滋养他人的能力，同时也需要关注自身的需求与成长。',
+      '皇帝': '象征权威与结构。代表你具备领导才能，能够建立稳定的秩序，实现长远目标。',
+      '教皇': '象征传统与信仰。代表你重视传承，愿意接受智慧的指引，同时保持开放的学习态度。',
+      '恋人': '象征爱情与和谐。代表关系中的选择与承诺，需要倾听内心的声音，做出真诚的决定。',
+      '战车': '象征意志与胜利。代表你有能力克服障碍，坚定地向目标前进，展现强大的决心。',
+      '力量': '象征内在力量与勇气。代表真正的力量来自内心的平静，而非外在的对抗。',
+      '隐士': '象征内省与孤独。代表你需要独处反思，在宁静中寻找答案，获得更深的智慧。',
+      '命运之轮': '象征命运与转变。代表重大的转折点即将到来，顺应宇宙规律，迎接新的机遇。',
+      '正义': '象征公正与真理。代表因果循环，善有善报，需要以公正之心行事，承担应有的责任。',
+      '倒吊人': '象征牺牲与等待。代表放下执念，换个角度看问题，在逆境中获得新的领悟。',
+      '死神': '象征结束与重生。代表旧事物的终结，新开始的到来，放下过去才能迎接未来。',
+      '节制': '象征平衡与调和。代表需要找到平衡点，在行动与静思之间找到和谐。',
+      '恶魔': '象征诱惑与束缚。代表需要面对内心的阴影，摆脱不健康的模式，获得真正的自由。',
+      '塔': '象征突变与觉醒。代表旧结构的崩塌，虽然痛苦但带来觉醒与成长的机会。',
+      '星星': '象征希望与灵感。代表即使在黑暗中也有希望之光，保持信念，梦想终将实现。',
+      '月亮': '象征幻觉与直觉。代表需要区分表象与真相，倾听直觉，穿越迷雾找到答案。',
+      '太阳': '象征喜悦与成功。代表光明与活力，努力即将得到回报，享受当下的美好。',
+      '审判': '象征重生与觉醒。代表重要的召唤，需要聆听内心的声音，做出重要的决定。',
+      '世界': '象征完成与整合。代表一段旅程的结束，获得圆满与成就，准备迎接新的开始。'
+    };
+    
+    const mockResults = [
+      '塔罗解读\n\n当前牌意\n你抽到的「命运之轮」正位，象征着命运的转折点即将到来。命运之轮代表着宇宙的规律和不可抗拒的变化，它的出现意味着你的生活即将迎来重大转变。\n\n深层含义\n正位的命运之轮暗示着积极的变化，可能是新的机会、意外的好运或重要的人生转折。这张牌提醒你要顺应自然规律，接受生活带来的变化，因为这些变化将引导你走向更好的方向。\n\n行动建议\n1. 保持开放心态，不要抗拒即将到来的变化\n2. 相信宇宙的安排，一切都是最好的安排\n3. 抓住眼前的机会，勇敢地迈出新的一步\n4. 保持乐观，积极面对挑战，好运正在降临\n\n注意事项\n命运之轮转动时也可能带来意想不到的挑战，但请记住，每一个挑战都是成长的机会。保持内心的平静和坚定，你将顺利度过这段时期。',
+      '塔罗解读\n\n当前牌意\n你抽到的「女祭司」正位，这是一张代表智慧、直觉和内在力量的牌。女祭司坐在圣殿前，手持卷轴，象征着隐藏的知识和神秘的智慧。\n\n深层含义\n这张牌出现在你的占卜中，表明你需要倾听自己的直觉，相信内心的声音。女祭司代表着内在的智慧和精神层面的觉醒，暗示你正在经历一段自我探索和成长的时期。\n\n行动建议\n1. 花时间独处，进行冥想和自我反思\n2. 相信你的直觉，它会引导你做出正确的选择\n3. 探索内心世界，了解自己真正的需求和欲望\n4. 保持好奇心，学习新的知识，扩展你的视野\n\n注意事项\n女祭司提醒你，有些答案需要向内寻找。不要过于依赖外部的意见，学会相信自己的判断。在这个过程中，耐心是关键，真正的智慧需要时间来培养。',
+      '塔罗解读\n\n当前牌意\n你抽到的「力量」正位，这是一张代表内在力量、勇气和意志力的牌。画面中的女子温柔地安抚着一头狮子，象征着真正的力量来自内心的平静和坚定。\n\n深层含义\n力量牌的出现表明你拥有足够的内在力量来面对当前的挑战。这不是外在的蛮力，而是源自内心的勇气、耐心和自信。你有能力克服困难，实现你的目标。\n\n行动建议\n1. 相信自己的能力，你比想象中更强大\n2. 保持耐心，温柔地对待自己和他人\n3. 勇敢面对挑战，不要轻易放弃\n4. 用爱和理解来化解冲突，而不是对抗\n\n注意事项\n真正的力量不在于控制他人，而在于掌控自己。学会控制自己的情绪和反应，你将发现解决问题的最佳方式。同时，也要学会在适当的时候寻求帮助，真正的强者懂得何时需要支持。',
+      '塔罗解读\n\n当前牌意\n你抽到的「太阳」正位，这是一张充满光明和喜悦的牌。太阳照耀着整个世界，象征着成功、幸福和充满活力的生活。\n\n深层含义\n太阳牌代表着积极向上的能量，暗示你正处于一个充满希望和机遇的时期。你的努力即将得到回报，成功就在眼前。这张牌也代表着纯真、快乐和内心的平静。\n\n行动建议\n1. 保持积极乐观的心态，阳光总在风雨后\n2. 享受当下的美好时光，珍惜身边的人和事\n3. 相信你的努力会有收获，不要怀疑自己的能力\n4. 与他人分享你的快乐，传递正能量\n\n注意事项\n虽然太阳带来光明，但也要注意不要过于自负或忽视潜在的问题。保持谦逊和感恩之心，你的成功会更加持久。同时，记得在顺境中也要保持警惕，居安思危。',
+      '塔罗解读\n\n当前牌意\n你抽到的「星星」正位，这是一张代表希望、灵感和治愈的牌。夜空中的星星闪耀着光芒，为迷路的人指引方向。\n\n深层含义\n星星牌代表着希望和梦想，暗示你正在经历一段疗愈和成长的时期。即使在黑暗中，也总有希望的光芒指引你前进。这张牌鼓励你保持信念，相信美好的未来。\n\n行动建议\n1. 保持希望，即使在困难时期也要相信光明\n2. 追随你的梦想，不要让现实磨灭你的热情\n3. 学会自我疗愈，关注身心健康\n4. 帮助他人，分享你的光和热\n\n注意事项\n星星的光芒虽然明亮，但也需要时间才能到达地球。同样，你的努力和梦想也需要时间才能实现。保持耐心和坚持，你终将看到成果。同时，也要注意区分现实和幻想，保持脚踏实地。'
+    ];
+    
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+    
+    function flipCards() {
+      setTimeout(() => document.getElementById('card1').classList.add('flipped'), 600);
+      setTimeout(() => document.getElementById('card2').classList.add('flipped'), 800);
+      setTimeout(() => document.getElementById('card3').classList.add('flipped'), 1000);
+    }
+    
+    function init() {
+      const shuffled = shuffle(tarotCards);
+      const selectedCards = shuffled.slice(0, 3);
+      
+      document.getElementById('card1-image').src = selectedCards[0].image;
+      document.getElementById('card1-name').textContent = selectedCards[0].name;
+      
+      document.getElementById('card2-image').src = selectedCards[1].image;
+      document.getElementById('card2-name').textContent = selectedCards[1].name;
+      
+      document.getElementById('card3-image').src = selectedCards[2].image;
+      document.getElementById('card3-name').textContent = selectedCards[2].name;
+      
+      const analysisParts = [];
+      analysisParts.push('🃏 过去 · 「' + selectedCards[0].name + '」');
+      analysisParts.push(cardDeepMeanings[selectedCards[0].name] || selectedCards[0].meaning);
+      analysisParts.push('');
+      
+      analysisParts.push('🔮 现在 · 「' + selectedCards[1].name + '」');
+      analysisParts.push(cardDeepMeanings[selectedCards[1].name] || selectedCards[1].meaning);
+      analysisParts.push('');
+      
+      analysisParts.push('✨ 未来 · 「' + selectedCards[2].name + '」');
+      analysisParts.push(cardDeepMeanings[selectedCards[2].name] || selectedCards[2].meaning);
+      
+      document.getElementById('cardAnalysis').textContent = analysisParts.join('\n');
+      
+      const randomResult = mockResults[Math.floor(Math.random() * mockResults.length)];
+      document.getElementById('divinationResult').textContent = randomResult;
+      
+      setTimeout(flipCards, 500);
+    }
+    
+    function restartDivination() {
+      localStorage.removeItem('tarotData');
+      window.location.href = 'info.html';
+    }
+    
+    function goBack() {
+      localStorage.removeItem('tarotData');
+      window.location.href = 'index.html';
+    }
+    
+    window.onload = init;
+  </script>
+</body>
+</html>

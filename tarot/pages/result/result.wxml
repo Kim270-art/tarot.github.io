@@ -1,0 +1,69 @@
+<view class="container">
+  <view class="card">
+    <view class="crystal-ball"></view>
+    <view class="card-title">塔罗占卜</view>
+    <view class="subtitle">抽取你的命运之牌</view>
+  </view>
+
+  <view class="cards-container">
+    <view class="cards-row">
+      <view 
+        wx:for="{{drawnCards}}" 
+        wx:key="index"
+        class="tarot-card-wrapper"
+        style="animation-delay: {{item.animationDelay}}s"
+      >
+        <view class="card-position">{{item.position}}</view>
+        <view class="tarot-card {{item.visible ? 'flipped' : ''}}">
+          <view class="card-back">
+            <view class="card-back-inner">
+              <text class="card-back-symbol">☽</text>
+              <view class="card-back-circle"></view>
+              <view class="card-back-border"></view>
+            </view>
+          </view>
+          <view class="card-front">
+            <view class="card-front-inner">
+              <text class="card-number">{{item.symbol}}</text>
+              <image class="card-image" src="{{item.image}}" mode="aspectFill" />
+              <text class="card-name">{{item.name}}</text>
+              <text class="card-meaning-text">{{item.meaning}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="card-tags">
+          <text class="tag element">{{item.element}}元素</text>
+          <text class="tag planet">{{item.planet}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card analysis-card" wx:if="showResult && cardsAnalysis">
+    <view class="analysis-header">
+      <text class="analysis-title">卡牌解读</text>
+    </view>
+    <view class="analysis-content">
+      <text class="analysis-text">{{cardsAnalysis}}</text>
+    </view>
+  </view>
+
+  
+
+  <view class="card result-card" wx:if="showResult">
+    <view class="result-header">
+      <text class="result-title">占卜结果</text>
+    </view>
+    <view class="result-content" wx:if="{{result}}">
+      <text class="result-text">{{result}}</text>
+    </view>
+    <view class="empty-state" wx:else>
+      <text class="empty-text">暂无解读结果</text>
+    </view>
+  </view>
+
+  <view class="button-group" wx:if="!isDrawing">
+    <button class="action-btn re-draw-btn" bindtap="reDraw">重新抽牌</button>
+    <button class="action-btn back-btn" bindtap="onBack">返回占卜</button>
+  </view>
+</view>
